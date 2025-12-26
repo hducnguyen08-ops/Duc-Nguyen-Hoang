@@ -1,0 +1,44 @@
+Problem 18: Create a program that will play the “cows and bulls” game with the user. The game works like this:
+Randomly generate a 4-digit number. Ask the user to guess a 4-digit number. For every digit that the user guessed correctly in the correct place, they have a “cow”. For every digit the user guessed correctly in the wrong place is a “bull.” Every time the user makes a guess, tell them how many “cows” and “bulls” they have. Once the user guesses the correct number, the game is over. Keep track of the number of guesses the user makes throughout the game and tell the user at the end.
+
+Planning:
+1. Make a random number generator as a list, call it numlist. User's input is converted to a list called user.
+2. Make a cowchecker function, bascially comparing numlist and user and removing elements that have the same position and value. After this we have two new lists. Cow will be length of the original list-length of new list.
+3. We will check for bulls in the two new list by making another list that contain elements that are in both list.
+4. Now put both of these things in a loop and break if user==numlist.
+
+# Making a random number generator
+import random
+def numgen(x):
+    num=[0,1,2,3,4,5,6,7,8,9]
+    result=[]
+    for _ in range(x):
+        result.append(str(random.choice(num))) #Why str()? Because the list returns as a number list, while the user input return a string list.
+    return result
+
+#Cows checker
+def cowcheck(a, b):
+    index = len(a) - 1
+    while index >= 0:
+        if a[index] == b[index]:
+            a.pop(index)
+            b.pop(index)
+        index = index - 1 #Start from the end to prevent index out of range
+    
+#Game
+answer=numgen(4)
+guess=0
+while True:
+    a=answer.copy() #This creates a new copy of answer for every new loop. If we don't do this the code will fail because a is modified after each loop.
+    b=list(input('Enter your guess:'))
+    if a==b:
+        print('You win!')
+        print('You took',guess,'guesses')
+        break
+    elif len(a)!=len(b):
+        print('Invalid number. Please enter again.')
+    else:
+        cowcheck(a,b)
+        listofbulls=[m for m in a if m in b]
+        print('>>>',4-len(a),'cows,',len(listofbulls),'bulls')
+        guess=guess+1
